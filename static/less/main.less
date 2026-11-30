@@ -542,14 +542,33 @@ textarea {
 	resize: vertical;
 }
 
-// Drop-downs lose their arrow with appearance: none, so draw one, as two
-// halves of a chevron in the text colour
-select:not([multiple]) {
-	padding-right: 2em;
+// The chevron on every drop-down, as two halves in the text colour, so it
+// shows in light and dark mode
+.chevron() {
 	background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
-	background-position: right 1.05em center, right .75em center;
 	background-size: .3em .3em;
 	background-repeat: no-repeat;
+}
+
+// Drop-downs lose their arrow with appearance: none, so draw one. The one
+// rule for every drop-down: WooCommerce's checkout and product option
+// drop-downs are named too, as its own rules give them a black arrow (which
+// vanishes in dark mode) and this must outweigh them.
+select:not([multiple]),
+.woocommerce form .form-row select,
+.woocommerce div.product form.cart .variations select {
+	padding-right: 2em;
+	color: var(--text);
+	background-color: var(--bg);
+	.chevron();
+	background-position: right 1.05em center, right .75em center;
+}
+
+// The searchable drop-downs WooCommerce makes from its country and county
+// fields (Select2): the same chevron in place of its black arrow image
+.select2-container .select2-selection--single .select2-selection__arrow b {
+	.chevron();
+	background-position: ~"calc(50% - .15em)" center, ~"calc(50% + .15em)" center;
 }
 
 input[type="email"] {

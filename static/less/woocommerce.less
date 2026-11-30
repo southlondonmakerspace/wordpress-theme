@@ -304,3 +304,166 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 		filter: invert(1);
 	}
 }
+
+// Product pages: the image in the first of the footer's columns and the
+// details across the rest, so both line up with the footer below. Stacked on
+// phones, with a smaller image. WooCommerce's float layout names #content, the
+// page's main, so these do too, to outweigh it.
+.woocommerce.single-product #content div.product {
+	.columns();
+	row-gap: 2em;
+	align-items: start;
+
+	// WooCommerce's clearfix, which would take a grid cell
+	&:before,
+	&:after {
+		display: none;
+	}
+
+	div.images,
+	div.summary {
+		float: none;
+		width: auto;
+		margin: 0;
+	}
+
+	div.images {
+		max-width: 12em;
+
+		@media screen and @from_lap {
+			max-width: none;
+		}
+
+		img {
+			border-radius: var(--radius);
+		}
+	}
+
+	@media screen and @from_lap {
+		div.summary {
+			grid-column: ~"2 / -1";
+		}
+	}
+
+	// Anything else WooCommerce adds, such as related products, below both
+	> :not(.images, .summary) {
+		grid-column: ~"1 / -1";
+	}
+
+	// The magnifier on the image, which only opens the same small image
+	.woocommerce-product-gallery__trigger {
+		display: none;
+	}
+
+	p.price {
+		font-size: 1.6em;
+		margin: 0 0 .75em;
+	}
+
+	// The option drop-downs, with their names above them, full width
+	form.cart .variations {
+		width: 100%;
+		margin: 0 0 1em;
+		border: 0;
+
+		th,
+		td {
+			display: block;
+			padding: 0;
+			border: 0;
+			text-align: left;
+		}
+
+		th {
+			margin: 0 0 .4em;
+		}
+
+		select {
+			width: 100%;
+			min-width: 0;
+			margin: 0;
+		}
+	}
+
+	// Clear, which WooCommerce only hides, so it would leave a gap
+	form.cart .reset_variations {
+		display: inline-block;
+		margin-top: .5em;
+
+		&[style*="hidden"] {
+			display: none;
+		}
+	}
+
+	// The chosen option's price, above the quantity and button
+	form.cart .woocommerce-variation-price {
+		margin: 0 0 1em;
+
+		.price {
+			font-size: 1.25em;
+		}
+	}
+
+	// The quantity and the button in a row, the button filling it, both as
+	// tall as the express checkout buttons below
+	form.cart,
+	form.cart .woocommerce-variation-add-to-cart {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: .75em;
+		margin: 0 0 1em;
+
+		&:before,
+		&:after {
+			display: none;
+		}
+	}
+
+	form.cart.variations_form {
+		display: block;
+	}
+
+	form.cart .quantity {
+		float: none;
+		margin: 0;
+
+		// Products sold one at a time have a hidden quantity
+		&:has(input[type="hidden"]) {
+			display: none;
+		}
+
+		input.qty {
+			width: 5em;
+			height: 3em;
+		}
+	}
+
+	form.cart .single_add_to_cart_button {
+		flex: 1 1 auto;
+		float: none;
+		height: 3em;
+		padding: 0 1.5em;
+		white-space: nowrap;
+		color: @on_accent;
+		background-color: @accent;
+
+		// Before an option is chosen: the theme's red, faded, rather than
+		// WooCommerce's purple
+		&.disabled,
+		&:disabled {
+			color: @on_accent;
+			background-color: @accent;
+			opacity: .5;
+		}
+	}
+
+	#wc-stripe-express-checkout-element {
+		margin-top: 0;
+	}
+
+	// The full description, after the buttons (see SLMS Member Details)
+	.slms-product-description {
+		margin-top: 2em;
+	}
+}
