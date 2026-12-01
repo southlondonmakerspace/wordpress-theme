@@ -1398,6 +1398,10 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
   display: flex;
   gap: .5em;
 }
+.woocommerce div.product form.cart:before,
+.woocommerce div.product form.cart:after {
+  display: none;
+}
 .woocommerce div.product form.cart div.quantity {
   float: none;
   margin: 0;
@@ -1559,6 +1563,30 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
   .woocommerce form .show-password-input:before {
     filter: invert(1);
   }
+}
+.woocommerce span.onsale {
+  color: #fff;
+  background: #d00;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  width: 3.75em;
+  height: 3.75em;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  line-height: 1;
+}
+.woocommerce div.product span.onsale {
+  top: .5em;
+  left: .5em;
+  margin: 0;
+}
+.woocommerce ul.products li.product .onsale {
+  top: .5em;
+  right: .5em;
+  margin: 0;
 }
 .is-dev:before {
   content: '';

@@ -185,10 +185,17 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 }
 
 // The quantity and Add to basket button side by side, the same height,
-// rather than full width like the theme's other fields and buttons
+// rather than full width like the theme's other fields and buttons.
+// WooCommerce's clearfix on the form would be an empty item before the
+// field, and the gap after it would indent the field, so it goes.
 .woocommerce div.product form.cart {
 	display: flex;
 	gap: .5em;
+
+	&:before,
+	&:after {
+		display: none;
+	}
 
 	div.quantity {
 		float: none;
@@ -429,4 +436,38 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 	.woocommerce form .show-password-input:before {
 		filter: invert(1);
 	}
+}
+
+// The Sale! badge on products: a circle. WooCommerce gives it only a minimum
+// width, so the theme's bold type stretches it into an ellipse; a fixed,
+// equal width and height with the text centred keeps it round. In the
+// theme's red, rather than WooCommerce's olive.
+.woocommerce span.onsale {
+	color: @on_accent;
+	background: @accent;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	width: 3.75em;
+	height: 3.75em;
+	min-width: 0;
+	min-height: 0;
+	padding: 0;
+	line-height: 1;
+}
+
+// Inside the image's top corner (left on a product's page, right in the
+// shop), rather than over it, where the image's corner would show past the
+// circle's edge
+.woocommerce div.product span.onsale {
+	top: .5em;
+	left: .5em;
+	margin: 0;
+}
+
+.woocommerce ul.products li.product .onsale {
+	top: .5em;
+	right: .5em;
+	margin: 0;
 }
