@@ -98,6 +98,17 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 	font-weight: 600;
 }
 
+// The reCAPTCHA for WooCommerce plugin's reCAPTCHA on the login and lost
+// password forms: spaced like a field, without the blank line the plugin
+// puts after it
+.woocommerce form .g-recaptcha {
+	margin: 1em 0;
+
+	& + br {
+		display: none;
+	}
+}
+
 // Buttons in the theme's red, which WooCommerce colours itself: grey, or
 // purple for main ones such as Place order
 .woocommerce #payment #place_order,

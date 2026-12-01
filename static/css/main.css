@@ -963,7 +963,7 @@ header .hero figcaption details[open] summary {
   .post .wp-block-image figcaption {
     display: block;
   }
-  .post iframe,
+  .post iframe:not(.g-recaptcha iframe),
   .post video,
   .post embed,
   .post object {
@@ -1338,6 +1338,12 @@ footer h2 {
 table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product-name {
   font-size: 1em;
   font-weight: 600;
+}
+.woocommerce form .g-recaptcha {
+  margin: 1em 0;
+}
+.woocommerce form .g-recaptcha + br {
+  display: none;
 }
 .woocommerce #payment #place_order,
 .woocommerce :is(a, button, input).button,
