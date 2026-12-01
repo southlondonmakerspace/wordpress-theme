@@ -538,6 +538,7 @@ input[type="email"]:focus {
 .btn,
 .btn:link,
 .btn:visited,
+.openid-connect-login-button .button,
 .nf-form-cont input[type="submit"],
 .wc-block-cart__submit-button,
 .wc-block-cart__submit-button:link,
@@ -554,6 +555,15 @@ input[type="email"]:focus {
   background: #d00;
   border-radius: var(--radius);
   border-color: #d00 !important;
+}
+.openid-connect-login-button .button {
+  display: inline-block;
+  padding: .618em 1em;
+  border: 0;
+  line-height: 1;
+}
+.openid-connect-login-button .button:hover {
+  background: #b00;
 }
 .nf-form-cont {
   max-width: 44.5em;
@@ -1268,7 +1278,7 @@ footer h2 {
   --wc-card-border-radius: var(--radius);
   --wc-form-border-width: 1px;
 }
-.woocommerce .button,
+.woocommerce a.button,
 .woocommerce button.button,
 .woocommerce input.button {
   font-weight: 600;

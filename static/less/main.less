@@ -571,6 +571,20 @@ input[type="email"] {
 	border-color: @accent !important;
 }
 
+// OpenID Connect's login button, from its shortcode and on WooCommerce's login
+// forms: the theme's button, shaped and darkened on hover like WooCommerce's.
+// The plugin gives the WooCommerce ones a thin border.
+.openid-connect-login-button .button:extend(.btn) {
+	display: inline-block;
+	padding: .618em 1em;
+	border: 0;
+	line-height: 1;
+
+	&:hover {
+		background: @accent_hover;
+	}
+}
+
 // Ninja Forms (the contact form): the theme's fields, a column as wide as the
 // text, and the red button
 .nf-form-cont {

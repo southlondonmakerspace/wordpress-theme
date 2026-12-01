@@ -16,9 +16,9 @@ npm run watch
 `npm run watch` recompiles whenever a `.less` file changes, and `npm run less` compiles once. The build uses gulp 3, which only runs on Node 10 or earlier. On a newer Node, compile with `lessc` instead:
 
 ```
-npx lessc@2.7 static/less/main.less static/css/main.css
-npx lessc@2.7 static/less/steps.less static/css/steps.css
-npx lessc@2.7 static/less/editor.less static/css/editor.css
+npx -p less@2.7 lessc static/less/main.less static/css/main.css
+npx -p less@2.7 lessc static/less/steps.less static/css/steps.css
+npx -p less@2.7 lessc static/less/editor.less static/css/editor.css
 ```
 
 ### Deployment
