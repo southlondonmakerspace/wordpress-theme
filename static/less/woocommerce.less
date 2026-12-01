@@ -1,5 +1,5 @@
-// WooCommerce: the shop, basket (a block) and checkout (the classic form) in
-// the theme's colours, square corners and red buttons
+// WooCommerce: the shop, basket (a block) and checkout (the classic form or
+// the block) in the theme's colours, square corners and red buttons
 
 // WooCommerce's own variables, used by its classic stylesheet. It sets them
 // on .woocommerce too, so ours go there as well.
@@ -112,9 +112,10 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 	}
 }
 
-// Type: one text size. The basket block sets many sizes with long
-// selectors, so these need !important to win.
-.wp-block-woocommerce-cart {
+// Type: one text size. The basket and checkout blocks set many sizes with
+// long selectors, so these need !important to win.
+.wp-block-woocommerce-cart,
+.wp-block-woocommerce-checkout {
 	*:not(h1):not(h3) {
 		font-size: 1rem !important;
 		text-transform: none !important;
@@ -130,6 +131,41 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 
 	.wc-block-components-quantity-selector__button {
 		font-weight: 300 !important;
+	}
+}
+
+.wp-block-woocommerce-checkout {
+	// Its sections' titles, such as Contact information, as headings, like
+	// the account forms' (see fieldset legend below)
+	.wc-block-components-checkout-step__title,
+	.wc-block-components-checkout-order-summary__title-text {
+		font-size: 1.25rem !important;
+		font-weight: 600 !important;
+	}
+
+	// The product's name in the order summary, like the basket's
+	.wc-block-components-product-name {
+		font-size: 1rem !important;
+		font-weight: 600;
+	}
+
+	// The quantity on the product's picture stays a small badge
+	.wc-block-components-order-summary-item__quantity,
+	.wc-block-components-order-summary-item__quantity * {
+		font-size: .75rem !important;
+	}
+
+	// Fields keep WooCommerce's own sizes, which its fixed-height boxes and
+	// labels inside them are made for: the text and its label 16px (the label
+	// shrinks as it moves up when there's text), the drop-down's label 13px
+	.wc-block-components-text-input input,
+	.wc-block-components-text-input label,
+	.wc-blocks-components-select__select {
+		font-size: 16px !important;
+	}
+
+	.wc-blocks-components-select__label {
+		font-size: 13px !important;
 	}
 }
 
@@ -236,15 +272,20 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 }
 
 // The basket and checkout blocks' text fields, such as the coupon code, like
-// the theme's other fields, rather than white and rounded
-.wc-block-components-text-input input[type] {
+// the theme's other fields, rather than white and rounded. With focus too,
+// where WooCommerce makes them white with dark text, with a rule naming the
+// form, so the class is doubled here to outweigh it.
+.wc-block-components-text-input.wc-block-components-text-input input[type] {
 	.wp-block-woocommerce-cart &,
 	.wp-block-woocommerce-checkout & {
 		.field();
 		border-radius: var(--radius);
 
-		&:focus {
-			border-color: var(--text);
+		&:focus,
+		&:focus-within {
+			color: var(--text);
+			background: var(--bg);
+			border: 1px solid var(--text);
 			box-shadow: none;
 			outline: 1px solid var(--text);
 		}
@@ -258,6 +299,91 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 .wc-block-components-totals-coupon__button,
 .wp-block-button__link {
 	&:extend(.btn all);
+}
+
+// The checkout block's Place order button too, which WooCommerce makes dark
+// grey with a rule that outweighs .btn
+.wp-block-woocommerce-checkout .wc-block-components-button.wc-block-components-checkout-place-order-button {
+	font-weight: 600;
+	color: @on_accent;
+	background: @accent;
+	border-radius: var(--radius);
+
+	&:hover {
+		color: @on_accent;
+		background: @accent_hover;
+	}
+}
+
+// The checkout block's other controls in the page's colours, like the
+// theme's fields, so they suit dark mode: the country drop-down, checkboxes,
+// radio buttons and the order note. WooCommerce makes them white with dark
+// text, or white on white in dark mode.
+.wp-block-woocommerce-checkout {
+
+	.wc-blocks-components-select {
+		.wc-blocks-components-select__container {
+			background: var(--bg);
+			border-radius: var(--radius);
+		}
+
+		.wc-blocks-components-select__select {
+			color: var(--text);
+			border-color: var(--field-border);
+			border-radius: var(--radius);
+
+			&:focus {
+				border-color: var(--text);
+			}
+		}
+
+		.wc-blocks-components-select__expand {
+			fill: var(--text);
+		}
+	}
+
+	.wc-block-components-checkbox {
+		.wc-block-components-checkbox__input[type=checkbox],
+		.wc-block-components-checkbox__input[type=checkbox]:checked {
+			background: var(--bg);
+			border-color: var(--field-border);
+		}
+
+		.wc-block-components-checkbox__mark {
+			fill: var(--text);
+		}
+	}
+
+	.wc-block-components-radio-control {
+		.wc-block-components-radio-control__input {
+			background: var(--bg);
+			border-color: var(--field-border);
+
+			&:checked {
+				border-color: var(--text);
+			}
+
+			&:checked:before {
+				background: var(--text);
+			}
+		}
+	}
+
+	.wc-block-components-textarea {
+		.field();
+		border-radius: var(--radius);
+
+		&:not(:placeholder-shown) {
+			color: var(--text);
+		}
+
+		&:focus {
+			background: var(--bg);
+			border-color: var(--text);
+			box-shadow: none;
+			outline: 1px solid var(--text);
+		}
+	}
 }
 
 // WooCommerce's other boxes, which it rounds itself by 2px to 5px: the
