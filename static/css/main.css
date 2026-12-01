@@ -1470,6 +1470,31 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
     filter: invert(1);
   }
 }
+.is-dev:before {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 100000;
+  pointer-events: none;
+  background-color: #fc0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Cpolygon points='0,10 10,0 20,0 10,10'/%3E%3C/svg%3E");
+  background-size: 20px 10px;
+}
+.is-dev .logo {
+  background-color: #fc0;
+  background-image: none;
+}
+.is-dev .logo:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-color: #000;
+  -webkit-mask: url(../svg/Logomark.svg ) center / 3em no-repeat;
+  mask: url(../svg/Logomark.svg ) center / 3em no-repeat;
+}
 /**
  * Atoms
  */

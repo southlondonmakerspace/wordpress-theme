@@ -239,10 +239,16 @@
 				remove_action( 'woocommerce_after_single_product_summary', 'woocommerce_output_related_products', 20 );
 			}
 
-			// Lets the stylesheet lay out posts and pages with a hero (see slms_hero())
+			// Lets the stylesheet lay out posts and pages with a hero (see slms_hero()),
+			// and mark sites that aren't production (local, development, staging)
+			// with a hazard stripe and a yellow and black logo
 			public function body_class( $classes ) {
 				if ( '' !== slms_hero() ) {
 					$classes[] = 'has-featured-image';
+				}
+
+				if ( 'production' !== wp_get_environment_type() ) {
+					$classes[] = 'is-dev';
 				}
 
 				return $classes;

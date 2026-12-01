@@ -1,0 +1,41 @@
+// Sites that aren't production (body class is-dev, see functions.php): a
+// hazard stripe across the very top, above the admin bar, and the logo in
+// yellow and black, so a local or staging copy can't be mistaken for the
+// live site. The same yellow, black and stripe as Checkout's dev mode
+// (ual-cci/checkout).
+@dev_yellow: #fc0;
+@dev_black: #000;
+
+.is-dev {
+
+	&:before {
+		content: '';
+		position: fixed;
+		top: 0;
+		left: 0;
+		right: 0;
+		height: 3px;
+		// Above everything, the admin bar (99999) included
+		z-index: 100000;
+		pointer-events: none;
+		// A 20 by 10 tile: yellow, with a black band rising from bottom left
+		background-color: @dev_yellow;
+		background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 10'%3E%3Cpolygon points='0,10 10,0 20,0 10,10'/%3E%3C/svg%3E");
+		background-size: 20px 10px;
+	}
+
+	// The logomark drawn black through the SVG as a mask, on yellow
+	.logo {
+		background-color: @dev_yellow;
+		background-image: none;
+
+		&:before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			background-color: @dev_black;
+			-webkit-mask: url( ../svg/Logomark.svg ) center / 3em no-repeat;
+			mask: url( ../svg/Logomark.svg ) center / 3em no-repeat;
+		}
+	}
+}
