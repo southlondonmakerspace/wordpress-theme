@@ -139,9 +139,16 @@
 		<?php endif; ?>
 		<section class="wrap ruled">
 			<p>&copy;2013&mdash;<?php echo date( 'Y' ); ?> South London Makerspace</p>
-			<p>South London Makerspace is a company limited by guarantee, registered in England and Wales, company number&nbsp;08706591.<br>Registered office: Kemp House, 152&ndash;160 City Road, London EC1V&nbsp;2NX.<br>VAT number&nbsp;GB440823316.</p>
 			<p>Proud to be part of the London <a href="http://openworkshopnetwork.com/">Open Workshop Network</a></p>
 		</section>
+		<?php // The company's registration details, which its website has to show ?>
+		<div class="legal-band">
+			<section class="wrap">
+				<p>South London Makerspace is a company limited by guarantee, registered in England and Wales, company number&nbsp;<a href="https://find-and-update.company-information.service.gov.uk/company/08706591" rel="external">08706591</a>.</p>
+				<p>Registered office: Kemp House, 152&ndash;160 City Road, London EC1V&nbsp;2NX.</p>
+				<p>VAT number&nbsp;<a href="https://www.gov.uk/check-uk-vat-number" rel="external">GB440823316</a>.</p>
+			</section>
+		</div>
 		</footer>
 		<?php wp_footer() ?>
 	</body>

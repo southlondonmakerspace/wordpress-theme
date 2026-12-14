@@ -178,6 +178,45 @@ footer h2 {
 	}
 }
 
+// The company's registration details, in a band across the foot of the page
+.legal-band {
+	margin-top: 2em;
+	padding: 3em 0;
+	color: var(--muted);
+	background: var(--band-bg);
+	border-top: 1px solid var(--rule);
+
+	// A hairline where half a CSS pixel is a whole one of the screen's
+	@media (resolution >= 2dppx) {
+		border-top-width: .5px;
+	}
+
+	// The band's own padding is the space above and below
+	.wrap {
+		padding-top: 0;
+		padding-bottom: 0;
+		margin-bottom: 0;
+		// Not the page's, which the column takes on narrower screens
+		background: none;
+	}
+
+	p {
+		margin: 0;
+	}
+
+	// Grey as the text is, so underlined to show they're links
+	a {
+		color: inherit;
+		font-weight: inherit;
+		text-decoration: underline;
+	}
+
+	// Half a line (of 1.4) between one and the next
+	p + p {
+		margin-top: .7em;
+	}
+}
+
 // The space's accounts elsewhere (see slms_social_links()): a line of the
 // credits, each account's icon beside its name
 .social {
