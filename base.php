@@ -139,6 +139,7 @@
 		<?php endif; ?>
 		<section class="wrap ruled">
 			<p>&copy;2013&mdash;<?php echo date( 'Y' ); ?> South London Makerspace</p>
+			<p>South London Makerspace is a company limited by guarantee, registered in England and Wales, no.&nbsp;08706591. Registered office: Kemp House, 152&ndash;160 City Road, London EC1V&nbsp;2NX. VAT no.&nbsp;GB440823316.</p>
 			<p>Proud to be part of the London <a href="http://openworkshopnetwork.com/">Open Workshop Network</a></p>
 		</section>
 		</footer>
