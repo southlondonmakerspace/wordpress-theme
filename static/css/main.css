@@ -1613,6 +1613,11 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
     filter: invert(1);
   }
 }
+@media (prefers-color-scheme: dark) {
+  .woocommerce-page img[src*="woocommerce-gateway-gocardless/images/"] {
+    filter: brightness(0) invert(1);
+  }
+}
 .woocommerce span.onsale {
   color: #fff;
   background: #d00;

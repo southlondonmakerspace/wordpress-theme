@@ -450,6 +450,14 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 	}
 }
 
+// GoCardless's logo at checkout is dark lettering, so make it white in dark
+// mode. .woocommerce-page covers both the classic and the block checkout.
+@media (prefers-color-scheme: dark) {
+	.woocommerce-page img[src*="woocommerce-gateway-gocardless/images/"] {
+		filter: brightness(0) invert(1);
+	}
+}
+
 // The Sale! badge on products: a circle. WooCommerce gives it only a minimum
 // width, so the theme's bold type stretches it into an ellipse; a fixed,
 // equal width and height with the text centred keeps it round. In the

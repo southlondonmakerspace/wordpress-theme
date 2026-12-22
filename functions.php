@@ -415,3 +415,10 @@ function slms_external_links( $html ) {
 
 	return $tags->get_updated_html();
 }
+
+/**
+ * No "order notes" box at checkout, on either checkout: there is nothing to
+ * deliver. The first filter covers the classic one, the second the block's.
+ */
+add_filter( 'woocommerce_enable_order_notes_field', '__return_false' );
+add_filter( 'render_block_woocommerce/checkout-order-note-block', '__return_empty_string' );
