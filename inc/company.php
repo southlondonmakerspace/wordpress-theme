@@ -20,8 +20,8 @@ class SLMS_Company_Details {
 
 	/**
 	 * Companies House's address fields as lines. The country is left out, the
-	 * town and postcode share a line, and a range of numbers ending the
-	 * building's line moves to the street's: "Kemp House 152-160", "City Road"
+	 * town and postcode share a line, and a range of numbers after the
+	 * building's name starts the street's line: "Kemp House 152-160 City Road"
 	 * becomes "Kemp House", "152–160 City Road".
 	 */
 	public static function office_lines( $office ) {
@@ -37,9 +37,13 @@ class SLMS_Company_Details {
 		$first  = $get( 'address_line_1' );
 		$second = $get( 'address_line_2' );
 
-		if ( '' !== $second && preg_match( '/^(.*[^\d\s,]),?\s+(\d+)\s*[-–]\s*(\d+)$/u', $first, $m ) ) {
+		// The street may be in the building's field or the next one. "Unit 5-7"
+		// and the like are left as filed.
+		if ( preg_match( '/^(.*[^\d\s,]),?\s+(\d+)\s*[-–]\s*(\d+)(?:,?\s+(\D.*))?$/u', $first, $m )
+			&& ! preg_match( '/\b(units?|flats?|suites?|arch(es)?|rooms?|floors?)$/iu', $m[1] )
+			&& ( '' !== ( $m[4] ?? '' ) || '' !== $second ) ) {
 			$first  = $m[1];
-			$second = $m[2] . '–' . $m[3] . ' ' . $second;
+			$second = $m[2] . '–' . $m[3] . ' ' . trim( ( $m[4] ?? '' ) . ( '' !== ( $m[4] ?? '' ) && '' !== $second ? ', ' : '' ) . $second );
 		}
 
 		$care_of = $get( 'care_of' );
