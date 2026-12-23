@@ -488,13 +488,14 @@ header .hero {
 	max-width: 21.9em;
 	justify-content: space-between;
 }
-// Add the class white-bg to an image block to put white behind a transparent
-// image in dark mode. A shadow, so the white grows outwards and the image
+// White behind transparent images in dark mode: sponsor logos, and any image
+// block given the class white-bg. A shadow, so the white grows outwards and the image
 // keeps its size. The outline hides a hairline between the two, and the 2px
 // radius rounds the outer corners to about --radius.
 @media (prefers-color-scheme: dark) {
 	.white-bg img,
-	img.white-bg {
+	img.white-bg,
+	.sponsors img {
 		background: #fff;
 		box-shadow: 0 0 0 .75em #fff;
 		outline: 1px solid #fff;

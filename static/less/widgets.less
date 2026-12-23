@@ -341,11 +341,10 @@ footer h2 {
 	}
 }
 
-// Sponsor logos are usually dark artwork on a transparent background, so
-// give them a light card in dark mode to keep them visible
+// Sponsor logos get the white card in dark mode (see white-bg in post.less),
+// so leave room between cards for the white around each
 @media (prefers-color-scheme: dark) {
-	.sponsors img {
-		background: #fff;
-		padding: .75em;
+	.sponsors {
+		column-gap: 3.5em;
 	}
 }

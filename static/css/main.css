@@ -985,7 +985,8 @@ header .hero figcaption details[open] summary {
 }
 @media (prefers-color-scheme: dark) {
   .white-bg img,
-  img.white-bg {
+  img.white-bg,
+  .sponsors img {
     background: #fff;
     box-shadow: 0 0 0 .75em #fff;
     outline: 1px solid #fff;
@@ -1305,9 +1306,8 @@ footer h2 {
   object-fit: contain;
 }
 @media (prefers-color-scheme: dark) {
-  .sponsors img {
-    background: #fff;
-    padding: .75em;
+  .sponsors {
+    column-gap: 3.5em;
   }
 }
 :root,
