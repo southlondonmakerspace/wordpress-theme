@@ -8,6 +8,7 @@
  */
 class SLMS_Company_Details {
 
+	const NAME        = 'South London Makerspace';
 	const DEFAULT_VAT = 'GB440823316';
 	const DEFAULT_ICO = 'ZA693905';
 	const DEFAULT_ADDRESS = "Arch 1129–1130\n41 Norwood Road\nLondon SE24 9AJ";
@@ -78,7 +79,7 @@ class SLMS_Company_Details {
 
 	// A Google Maps search for the company's name and the workshop's address
 	public static function map_url() {
-		$query = 'South London Makerspace, ' . str_replace( '–', '-', implode( ', ', self::address_lines() ) );
+		$query = self::NAME . ', ' . str_replace( '–', '-', implode( ', ', self::address_lines() ) );
 
 		return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $query );
 	}
@@ -118,20 +119,24 @@ class SLMS_Company_Details {
 	}
 
 	public static function shortcode( $atts ) {
-		$atts = shortcode_atts( array( 'field' => '', 'format' => 'inline' ), $atts, 'slms_company' );
+		$atts = shortcode_atts( array( 'field' => '', 'format' => 'inline', 'name' => 'no' ), $atts, 'slms_company' );
+
+		// With name="yes", an address starts with the company's name
+		$name = 'yes' === $atts['name'] ? array( self::NAME ) : array();
 
 		// The workshop's address linked to Google Maps, on one line or several
 		if ( 'address' === $atts['field'] && in_array( $atts['format'], array( 'link', 'lines-link' ), true ) ) {
 			$glue = 'link' === $atts['format'] ? ', ' : '<br>';
-			$html = implode( $glue, array_map( 'esc_html', self::address_lines() ) );
+			$html = implode( $glue, array_map( 'esc_html', array_merge( $name, self::address_lines() ) ) );
 
 			return self::mark( '' === $html ? '' : '<a href="' . esc_url( self::map_url() ) . '" rel="external">' . $html . '</a>' );
 		}
 
-		if ( 'lines' === $atts['format'] && in_array( $atts['field'], array( 'office', 'address' ), true ) ) {
+		if ( in_array( $atts['field'], array( 'office', 'address' ), true ) ) {
 			$lines = 'office' === $atts['field'] ? self::office() : self::address_lines();
+			$glue  = 'lines' === $atts['format'] ? '<br>' : ', ';
 
-			return self::mark( implode( '<br>', array_map( 'esc_html', $lines ) ) );
+			return self::mark( $lines ? implode( $glue, array_map( 'esc_html', array_merge( $name, $lines ) ) ) : '' );
 		}
 
 		if ( 'number' === $atts['field'] && 'link' === $atts['format'] ) {

@@ -1,7 +1,7 @@
 South London Makerspace
 =======================
 
-The WordPress theme for [South London Makerspace](https://southlondonmakerspace.org). Version 3.7.0, for WordPress 6.3 or later and PHP 7.4 or later.
+The WordPress theme for [South London Makerspace](https://southlondonmakerspace.org). Version 3.8.0, for WordPress 6.3 or later and PHP 7.4 or later.
 
 Development
 ---
@@ -140,7 +140,7 @@ The Directors widget, the SLMS Directors block and the `[slms_directors]` shortc
 | `vat` | GB440823316 | Settings → Company details |
 | `ico` | ZA693905 | Settings → Company details |
 
-The footer uses the same values. Logged in admins see a light tint behind these and the directors list, to show they update themselves. `[slms_company field="office" format="lines"]` puts the address on separate lines, and `field="address"` takes the same. `[slms_company field="number" format="link"]` links the number to Companies House. `field="address"` with `format="link"` (one line) or `format="lines-link"` (separate lines) links the address to a Google Maps search for the company's name and that address. If Companies House can't be reached, the last address stays. Before the first fetch, the current address is shown.
+The footer uses the same values. Logged in admins see a light tint behind these and the directors list, to show they update themselves. `[slms_company field="office" format="lines"]` puts the address on separate lines, and `field="address"` takes the same. `[slms_company field="number" format="link"]` links the number to Companies House. `field="address"` with `format="link"` (one line) or `format="lines-link"` (separate lines) links the address to a Google Maps search for the company's name and that address. Add `name="yes"` to `office` or `address` to put the company's name before it. If Companies House can't be reached, the last address stays. Before the first fetch, the current address is shown.
 
 ### Discourse Comments
 
