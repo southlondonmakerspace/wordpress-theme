@@ -14,7 +14,7 @@ class SLMS_Company_Details {
 	const DEFAULT_ADDRESS = "Arch 1129–1130\n41 Norwood Road\nLondon SE24 9AJ";
 
 	// Shown until the first fetch, for the default company only
-	const DEFAULT_OFFICE = array( 'Kemp House', '152–160 City Road', 'London EC1V 2NX' );
+	const DEFAULT_OFFICE = array( 'Kemp House', '152–160 City Road', 'London', 'EC1V 2NX' );
 
 	public static function init() {
 		add_shortcode( 'slms_company', array( __CLASS__, 'shortcode' ) );
@@ -22,7 +22,7 @@ class SLMS_Company_Details {
 
 	/**
 	 * Companies House's address fields as lines. The country is left out, the
-	 * town and postcode share a line, and a range of numbers after the
+	 * town and postcode each have a line, and a range of numbers after the
 	 * building's name starts the street's line: "Kemp House 152-160 City Road"
 	 * becomes "Kemp House", "152–160 City Road".
 	 */
@@ -57,7 +57,8 @@ class SLMS_Company_Details {
 			$get( 'premises' ),
 			$first,
 			$second,
-			trim( $get( 'locality' ) . ' ' . $get( 'postal_code' ) ),
+			$get( 'locality' ),
+			$get( 'postal_code' ),
 		), 'strlen' ) );
 	}
 
@@ -79,9 +80,15 @@ class SLMS_Company_Details {
 
 	// A Google Maps search for the company's name and the workshop's address
 	public static function map_url() {
-		$query = self::NAME . ', ' . str_replace( '–', '-', implode( ', ', self::address_lines() ) );
+		$query = self::NAME . ', ' . str_replace( '–', '-', self::inline( self::address_lines() ) );
 
 		return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $query );
+	}
+
+	// An address on one line, with commas, except before the postcode:
+	// "41 Norwood Road, London SE24 9AJ"
+	public static function inline( $lines ) {
+		return preg_replace( '/, (?=[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$)/', ' ', implode( ', ', $lines ) );
 	}
 
 	// Admins see a tint behind values that update themselves, so typed ones
@@ -107,9 +114,9 @@ class SLMS_Company_Details {
 			case 'number':
 				return SLMS_Company_Directors::company();
 			case 'office':
-				return implode( ', ', self::office() );
+				return self::inline( self::office() );
 			case 'address':
-				return implode( ', ', self::address_lines() );
+				return self::inline( self::address_lines() );
 			case 'vat':
 			case 'ico':
 				return SLMS_Company_Directors::settings()[ $field ];
@@ -126,17 +133,21 @@ class SLMS_Company_Details {
 
 		// The workshop's address linked to Google Maps, on one line or several
 		if ( 'address' === $atts['field'] && in_array( $atts['format'], array( 'link', 'lines-link' ), true ) ) {
-			$glue = 'link' === $atts['format'] ? ', ' : '<br>';
-			$html = implode( $glue, array_map( 'esc_html', array_merge( $name, self::address_lines() ) ) );
+			$lines = array_merge( $name, self::address_lines() );
+			$html  = 'link' === $atts['format'] ? esc_html( self::inline( $lines ) ) : implode( '<br>', array_map( 'esc_html', $lines ) );
 
 			return self::mark( '' === $html ? '' : '<a href="' . esc_url( self::map_url() ) . '" rel="external">' . $html . '</a>' );
 		}
 
 		if ( in_array( $atts['field'], array( 'office', 'address' ), true ) ) {
 			$lines = 'office' === $atts['field'] ? self::office() : self::address_lines();
-			$glue  = 'lines' === $atts['format'] ? '<br>' : ', ';
 
-			return self::mark( $lines ? implode( $glue, array_map( 'esc_html', array_merge( $name, $lines ) ) ) : '' );
+			if ( ! $lines ) {
+				return '';
+			}
+			$lines = array_merge( $name, $lines );
+
+			return self::mark( 'lines' === $atts['format'] ? implode( '<br>', array_map( 'esc_html', $lines ) ) : esc_html( self::inline( $lines ) ) );
 		}
 
 		if ( 'number' === $atts['field'] && 'link' === $atts['format'] ) {
