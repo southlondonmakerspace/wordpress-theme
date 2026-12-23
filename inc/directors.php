@@ -370,7 +370,9 @@ class SLMS_Company_Directors {
 			$items .= '<li class="' . $class . '">' . $name . ' (' . esc_html( self::month( $d['appointed'] ) ) . ' &ndash; ' . $until . ')</li>';
 		}
 
-		return '<ul class="slms-directors">' . $items . '</ul>';
+		$live = current_user_can( 'manage_options' ) ? ' title="Updates automatically" style="background-color: rgba(255, 196, 0, 0.3)"' : '';
+
+		return '<ul class="slms-directors"' . $live . '>' . $items . '</ul>';
 	}
 
 	public static function shortcode( $atts ) {

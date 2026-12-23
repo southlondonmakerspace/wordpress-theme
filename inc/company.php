@@ -76,6 +76,16 @@ class SLMS_Company_Details {
 		return array_values( array_filter( array_map( 'trim', preg_split( '/\R/', SLMS_Company_Directors::settings()['address'] ) ), 'strlen' ) );
 	}
 
+	// Admins see a tint behind values that update themselves, so typed ones
+	// stand out. Takes and returns HTML.
+	public static function mark( $html ) {
+		if ( '' === $html || ! current_user_can( 'manage_options' ) ) {
+			return $html;
+		}
+
+		return '<span class="slms-live" title="Updates automatically" style="background-color: rgba(255, 196, 0, 0.3)">' . $html . '</span>';
+	}
+
 	// The company number, linked to its Companies House page
 	public static function number_link() {
 		$url = 'https://find-and-update.company-information.service.gov.uk/company/' . rawurlencode( SLMS_Company_Directors::company() );
@@ -106,14 +116,14 @@ class SLMS_Company_Details {
 		if ( 'lines' === $atts['format'] && in_array( $atts['field'], array( 'office', 'address' ), true ) ) {
 			$lines = 'office' === $atts['field'] ? self::office() : self::address_lines();
 
-			return implode( '<br>', array_map( 'esc_html', $lines ) );
+			return self::mark( implode( '<br>', array_map( 'esc_html', $lines ) ) );
 		}
 
 		if ( 'number' === $atts['field'] && 'link' === $atts['format'] ) {
-			return self::number_link();
+			return self::mark( self::number_link() );
 		}
 
-		return esc_html( self::value( $atts['field'] ) );
+		return self::mark( esc_html( self::value( $atts['field'] ) ) );
 	}
 }
 
