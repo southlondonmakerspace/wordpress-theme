@@ -983,6 +983,12 @@ header .hero figcaption details[open] summary {
   max-width: 21.9em;
   justify-content: space-between;
 }
+@media (prefers-color-scheme: dark) {
+  .white-bg img,
+  img.white-bg {
+    background: #fff;
+  }
+}
 @media screen and (width >= 48em) {
   .posts .post {
     width: 50%;

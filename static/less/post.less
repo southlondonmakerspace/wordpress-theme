@@ -488,3 +488,11 @@ header .hero {
 	max-width: 21.9em;
 	justify-content: space-between;
 }
+// Add the class white-bg to an image block to put white behind a transparent
+// image in dark mode
+@media (prefers-color-scheme: dark) {
+	.white-bg img,
+	img.white-bg {
+		background: #fff;
+	}
+}
