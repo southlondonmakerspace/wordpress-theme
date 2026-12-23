@@ -984,16 +984,24 @@ header .hero figcaption details[open] summary {
   justify-content: space-between;
 }
 @media (prefers-color-scheme: dark) {
-  .white-bg img,
+  figure.white-bg img,
   img.white-bg,
   .sponsors img {
+    box-sizing: content-box;
+    max-width: calc(100% - 1.5em);
+    padding: .75em;
     background: #fff;
-    box-shadow: 0 0 0 .75em #fff;
-    outline: 1px solid #fff;
-    outline-offset: -1px;
-    margin-top: .75em;
-    margin-bottom: .75em;
-    border-radius: 2px;
+    border-radius: var(--radius);
+  }
+}
+@media screen and (width < 48em) and (prefers-color-scheme: dark) {
+  figure.white-bg img,
+  img.white-bg {
+    width: calc(100% - 1.5em);
+  }
+  .post figure.white-bg img[style*="width"],
+  .post img.white-bg[style*="width"] {
+    width: calc(100% - 1.5em) !important;
   }
 }
 @media screen and (width >= 48em) {
@@ -1304,11 +1312,6 @@ footer h2 {
   width: 12em;
   height: 5em;
   object-fit: contain;
-}
-@media (prefers-color-scheme: dark) {
-  .sponsors {
-    column-gap: 3.5em;
-  }
 }
 :root,
 .woocommerce {

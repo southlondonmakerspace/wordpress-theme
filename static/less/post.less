@@ -488,20 +488,31 @@ header .hero {
 	max-width: 21.9em;
 	justify-content: space-between;
 }
-// White behind transparent images in dark mode: sponsor logos, and any image
-// block given the class white-bg. A shadow, so the white grows outwards and the image
-// keeps its size. The outline hides a hairline between the two, and the 2px
-// radius rounds the outer corners to about --radius.
+// A white card behind transparent images in dark mode: sponsor logos, and any
+// image block given the class white-bg. The padding is added outside the
+// image's size, so the card is bigger rather than the image smaller, and its
+// left edge stays on the column's.
 @media (prefers-color-scheme: dark) {
-	.white-bg img,
+	figure.white-bg img,
 	img.white-bg,
 	.sponsors img {
+		box-sizing: content-box;
+		max-width: calc(100% - 1.5em);
+		padding: .75em;
 		background: #fff;
-		box-shadow: 0 0 0 .75em #fff;
-		outline: 1px solid #fff;
-		outline-offset: -1px;
-		margin-top: .75em;
-		margin-bottom: .75em;
-		border-radius: 2px;
+		border-radius: var(--radius);
+	}
+}
+
+// On phones post images fill the column (above), so leave room for the padding
+@media screen and (width < @breakpoint_lap) and (prefers-color-scheme: dark) {
+	figure.white-bg img,
+	img.white-bg {
+		width: calc(100% - 1.5em);
+	}
+
+	.post figure.white-bg img[style*="width"],
+	.post img.white-bg[style*="width"] {
+		width: calc(100% - 1.5em) !important;
 	}
 }
