@@ -1,7 +1,7 @@
 South London Makerspace
 =======================
 
-The WordPress theme for [South London Makerspace](https://southlondonmakerspace.org). Version 3.2.1, for WordPress 6.3 or later and PHP 7.4 or later.
+The WordPress theme for [South London Makerspace](https://southlondonmakerspace.org). Version 3.3.0, for WordPress 6.3 or later and PHP 7.4 or later.
 
 Development
 ---
@@ -125,8 +125,21 @@ The Directors widget, the SLMS Directors block and the `[slms_directors]` shortc
   ```
 
 - The list is fetched once a day, by a daily cron job, so pages don't wait for Companies House. The first page to show it fetches it if there's no list yet. If a fetch fails, the last list stays until the next day's.
-- Names show forenames first, so `LYNCH, Thomas Kevin` is Thomas Kevin Lynch. To show a different name, add it under Settings → Directors, which also shows when the list was last fetched, a preview, and a Refresh now button.
+- Names show forenames first, so `LYNCH, Thomas Kevin` is Thomas Kevin Lynch. To show a different name, add it under Settings → Company details, which also shows when the list was last fetched, a preview, and a Refresh now button.
 - Each widget, block or shortcode can show all directors, current only or past only, and with or without dates. Current directors without dates is a plain list of names: `[slms_directors show="current" dates="no"]`. The shortcode also takes `order="desc"` and `bold="no"`.
+
+### Company details
+
+`[slms_company field="..."]` puts one of the company's details in a page, so it's only kept in one place:
+
+| Field | Shows | From |
+|---|---|---|
+| `number` | 08706591 | Settings → Company details |
+| `office` | Kemp House, 152–160 City Road, London EC1V 2NX | Companies House, daily |
+| `vat` | GB440823316 | Settings → Company details |
+| `ico` | ZA693905 | Settings → Company details |
+
+The footer uses the same values. `[slms_company field="office" format="lines"]` puts the address on separate lines. If Companies House can't be reached, the last address stays. Before the first fetch, the current address is shown.
 
 ### Discourse Comments
 

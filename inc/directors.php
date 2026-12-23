@@ -58,6 +58,8 @@ class SLMS_Company_Directors {
 		return wp_parse_args( is_array( $saved ) ? $saved : array(), array(
 			'company'   => self::DEFAULT_COMPANY,
 			'overrides' => '',
+			'vat'       => SLMS_Company_Details::DEFAULT_VAT,
+			'ico'       => SLMS_Company_Details::DEFAULT_ICO,
 		) );
 	}
 
@@ -70,7 +72,7 @@ class SLMS_Company_Directors {
 		return defined( 'SLMS_CH_API_KEY' ) ? (string) SLMS_CH_API_KEY : '';
 	}
 
-	private static function cache() {
+	public static function cache() {
 		$cache = get_option( self::OPTION_CACHE, array() );
 
 		return is_array( $cache ) ? $cache : array();
@@ -127,10 +129,64 @@ class SLMS_Company_Directors {
 			$cache['error']     = '';
 		}
 
+		// Kept apart from the directors, so either can fail without the other
+		$office = self::fetch_office( $company );
+
+		if ( is_wp_error( $office ) ) {
+			$cache['office_error'] = $office->get_error_message();
+		} else {
+			$cache['office']       = $office;
+			$cache['office_error'] = '';
+		}
+
 		update_option( self::OPTION_CACHE, $cache, false );
 		delete_transient( self::LOCK );
 
 		return ! is_wp_error( $result );
+	}
+
+	// The decoded body of a Companies House API request, or a WP_Error
+	private static function get( $url ) {
+		$key = self::api_key();
+		if ( '' === $key ) {
+			return new WP_Error( 'slms_directors_no_key', 'SLMS_CH_API_KEY is not defined in wp-config.php.' );
+		}
+
+		$response = wp_remote_get( $url, array(
+			'timeout' => 10,
+			'headers' => array(
+				'Authorization' => 'Basic ' . base64_encode( $key . ':' ),
+				'Accept'        => 'application/json',
+			),
+		) );
+
+		if ( is_wp_error( $response ) ) {
+			return $response;
+		}
+
+		$code = wp_remote_retrieve_response_code( $response );
+		if ( 200 !== $code ) {
+			return new WP_Error( 'slms_directors_http', sprintf( 'Companies House returned HTTP %d.', $code ) );
+		}
+
+		return json_decode( wp_remote_retrieve_body( $response ), true );
+	}
+
+	// The registered office, as Companies House's address fields, or a WP_Error
+	private static function fetch_office( $company ) {
+		$body = self::get( self::API_BASE . '/company/' . rawurlencode( $company ) );
+
+		if ( is_wp_error( $body ) ) {
+			return $body;
+		}
+
+		$office = $body['registered_office_address'] ?? null;
+
+		if ( ! is_array( $office ) || empty( $office['postal_code'] ) ) {
+			return new WP_Error( 'slms_directors_no_office', 'Companies House returned no registered office.' );
+		}
+
+		return $office;
 	}
 
 	/**
@@ -138,11 +194,6 @@ class SLMS_Company_Directors {
 	 * officers at a time, or a WP_Error
 	 */
 	private static function fetch( $company ) {
-		$key = self::api_key();
-		if ( '' === $key ) {
-			return new WP_Error( 'slms_directors_no_key', 'SLMS_CH_API_KEY is not defined in wp-config.php.' );
-		}
-
 		$directors = array();
 		$start     = 0;
 
@@ -152,24 +203,11 @@ class SLMS_Company_Directors {
 				'start_index'    => $start,
 			), self::API_BASE . '/company/' . rawurlencode( $company ) . '/officers' );
 
-			$response = wp_remote_get( $url, array(
-				'timeout' => 10,
-				'headers' => array(
-					'Authorization' => 'Basic ' . base64_encode( $key . ':' ),
-					'Accept'        => 'application/json',
-				),
-			) );
-
-			if ( is_wp_error( $response ) ) {
-				return $response;
+			$body = self::get( $url );
+			if ( is_wp_error( $body ) ) {
+				return $body;
 			}
 
-			$code = wp_remote_retrieve_response_code( $response );
-			if ( 200 !== $code ) {
-				return new WP_Error( 'slms_directors_http', sprintf( 'Companies House returned HTTP %d.', $code ) );
-			}
-
-			$body  = json_decode( wp_remote_retrieve_body( $response ), true );
 			$items = isset( $body['items'] ) && is_array( $body['items'] ) ? $body['items'] : array();
 			$total = (int) ( $body['total_results'] ?? 0 );
 
@@ -207,7 +245,7 @@ class SLMS_Company_Directors {
 	}
 
 	/**
-	 * The display names set in Settings → Directors, one per line, as
+	 * The display names set in Settings → Company details, one per line, as
 	 * "LYNCH, Thomas Kevin = Tom Lynch", by normalised name
 	 */
 	private static function overrides() {
@@ -364,7 +402,7 @@ class SLMS_Company_Directors {
 	}
 
 	public static function admin_menu() {
-		add_options_page( 'Directors', 'Directors', 'manage_options', 'slms-directors', array( __CLASS__, 'settings_page' ) );
+		add_options_page( 'Company details', 'Company details', 'manage_options', 'slms-directors', array( __CLASS__, 'settings_page' ) );
 	}
 
 	public static function register_settings() {
@@ -378,6 +416,8 @@ class SLMS_Company_Directors {
 				return array(
 					'company'   => $company ?: self::DEFAULT_COMPANY,
 					'overrides' => sanitize_textarea_field( (string) ( $value['overrides'] ?? '' ) ),
+					'vat'       => sanitize_text_field( (string) ( $value['vat'] ?? '' ) ),
+					'ico'       => sanitize_text_field( (string) ( $value['ico'] ?? '' ) ),
 				);
 			},
 		) );
@@ -395,7 +435,7 @@ class SLMS_Company_Directors {
 		exit;
 	}
 
-	// Settings → Directors: the company, display names, how the last fetch went and a preview
+	// Settings → Company details: the company, display names, how the last fetch went and a preview
 	public static function settings_page() {
 		$settings  = self::settings();
 		$cache     = self::cache();
@@ -405,11 +445,11 @@ class SLMS_Company_Directors {
 		$name      = esc_attr( self::OPTION_SETTINGS );
 		?>
 		<div class="wrap">
-			<h1>Directors</h1>
+			<h1>Company details</h1>
 
 			<?php if ( null !== $refreshed ) : ?>
 				<div class="notice notice-<?php echo '1' === $refreshed ? 'success' : 'error'; ?>"><p>
-					<?php echo '1' === $refreshed ? 'Directors refreshed from Companies House.' : esc_html( 'Refresh failed: ' . ( $cache['error'] ?? '' ) ); ?>
+					<?php echo '1' === $refreshed ? 'Refreshed from Companies House.' : esc_html( 'Refresh failed: ' . ( $cache['error'] ?? '' ) ); ?>
 				</p></div>
 			<?php endif ?>
 
@@ -419,6 +459,14 @@ class SLMS_Company_Directors {
 					<tr>
 						<th scope="row"><label for="slms-directors-company">Company number</label></th>
 						<td><input id="slms-directors-company" class="regular-text" name="<?php echo $name; ?>[company]" value="<?php echo esc_attr( $settings['company'] ); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="slms-company-vat">VAT number</label></th>
+						<td><input id="slms-company-vat" class="regular-text" name="<?php echo $name; ?>[vat]" value="<?php echo esc_attr( $settings['vat'] ); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="slms-company-ico">ICO registration</label></th>
+						<td><input id="slms-company-ico" class="regular-text" name="<?php echo $name; ?>[ico]" value="<?php echo esc_attr( $settings['ico'] ); ?>"></td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="slms-directors-overrides">Display names</label></th>
@@ -438,6 +486,8 @@ class SLMS_Company_Directors {
 				<tr><td>Last tried</td><td><?php echo ! empty( $cache['attempted'] ) ? esc_html( wp_date( $format, (int) $cache['attempted'] ) ) : 'Never'; ?></td></tr>
 				<tr><td>Last error</td><td><?php echo esc_html( ( $cache['error'] ?? '' ) ?: 'None' ); ?></td></tr>
 				<tr><td>Directors</td><td><?php echo count( $cache['directors'] ?? array() ); ?></td></tr>
+				<tr><td>Registered office</td><td><?php echo esc_html( SLMS_Company_Details::value( 'office' ) ); ?></td></tr>
+				<tr><td>Registered office error</td><td><?php echo esc_html( ( $cache['office_error'] ?? '' ) ?: 'None' ); ?></td></tr>
 				<tr><td>Next fetch</td><td><?php echo $next ? esc_html( wp_date( $format, $next ) ) : 'Not scheduled'; ?></td></tr>
 			</table>
 

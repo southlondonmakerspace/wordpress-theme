@@ -15,6 +15,7 @@
 	require SLMS_THEME_DIR . '/inc/widget-slms-newsletter.php';
 	require SLMS_THEME_DIR . '/inc/widget-slms-supporter.php';
 	require SLMS_THEME_DIR . '/inc/directors.php';
+	require SLMS_THEME_DIR . '/inc/company.php';
 	require SLMS_THEME_DIR . '/inc/widget-slms-directors.php';
 
 	if ( ! class_exists( 'SLMS_Theme' ) ) {

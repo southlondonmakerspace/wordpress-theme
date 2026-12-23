@@ -142,11 +142,16 @@
 			<p>Proud to be part of the London <a href="http://openworkshopnetwork.com/">Open Workshop Network</a></p>
 		</section>
 		<?php // The company's registration details, which its website has to show ?>
+		<?php $vat = SLMS_Company_Details::value( 'vat' ); ?>
 		<div class="legal-band">
 			<section class="wrap">
-				<p>South London Makerspace is a company limited by guarantee, registered in England and Wales, company number&nbsp;<a href="https://find-and-update.company-information.service.gov.uk/company/08706591" rel="external">08706591</a>.</p>
-				<p>Registered office: Kemp House, 152&ndash;160 City Road, London EC1V&nbsp;2NX.</p>
-				<p>VAT number&nbsp;<a href="https://www.gov.uk/check-uk-vat-number" rel="external">GB440823316</a>.</p>
+				<p>South London Makerspace is a company limited by guarantee, registered in England and Wales, company number&nbsp;<a href="<?php echo esc_url( 'https://find-and-update.company-information.service.gov.uk/company/' . SLMS_Company_Directors::company() ); ?>" rel="external"><?php echo esc_html( SLMS_Company_Details::value( 'number' ) ); ?></a>.</p>
+				<?php if ( '' !== SLMS_Company_Details::value( 'office' ) ) : ?>
+				<p>Registered office: <?php echo esc_html( SLMS_Company_Details::value( 'office' ) ); ?>.</p>
+				<?php endif ?>
+				<?php if ( '' !== $vat ) : ?>
+				<p>VAT number&nbsp;<a href="https://www.gov.uk/check-uk-vat-number" rel="external"><?php echo esc_html( $vat ); ?></a>.</p>
+				<?php endif ?>
 			</section>
 		</div>
 		</footer>
