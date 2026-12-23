@@ -1,7 +1,7 @@
 South London Makerspace
 =======================
 
-The WordPress theme for [South London Makerspace](https://southlondonmakerspace.org). Version 3.8.3, for WordPress 6.3 or later and PHP 7.4 or later.
+The WordPress theme for [South London Makerspace](https://southlondonmakerspace.org). Version 3.8.4, for WordPress 6.3 or later and PHP 7.4 or later.
 
 Development
 ---
@@ -124,7 +124,7 @@ The Directors widget, the SLMS Directors block and the `[slms_directors]` shortc
   sudo wp --allow-root --path=/var/www/html config set SLMS_CH_API_KEY "$CH_KEY" --type=constant
   ```
 
-- The list is fetched once a day, by a daily cron job, so pages don't wait for Companies House. The first page to show it fetches it if there's no list yet. If a fetch fails, the last list stays until the next day's.
+- The list is fetched once a day, by a daily cron job, so pages don't wait for Companies House. The first page to show it fetches it if there's no list yet. If a fetch fails, or returns no directors, the last list stays until the next day's.
 - Names show forenames first, so `LYNCH, Thomas Kevin` is Thomas Kevin Lynch. To show a different name, add it under Settings → Company details, which also shows when the list was last fetched, a preview, and a Refresh now button.
 - Each widget, block or shortcode can show all directors, current only or past only, and with or without dates. Current directors without dates is a plain list of names: `[slms_directors show="current" dates="no"]`. The shortcode also takes `order="desc"` and `bold="no"`.
 
@@ -135,12 +135,12 @@ The Directors widget, the SLMS Directors block and the `[slms_directors]` shortc
 | Field | Shows | From |
 |---|---|---|
 | `number` | 08706591 | Settings → Company details |
-| `office` | Kemp House, 152–160 City Road, London EC1V 2NX | Companies House, daily |
-| `address` | Arch 1129–1130, 41 Norwood Road, London SE24 9AJ | Settings → Company details |
+| `office` | Kemp House, 152–160 City Road, London, EC1V 2NX | Companies House, daily |
+| `address` | Arch 1129–1130, 41 Norwood Road, London, SE24 9AJ | Settings → Company details |
 | `vat` | GB440823316 | Settings → Company details |
 | `ico` | ZA693905 | Settings → Company details |
 
-The footer uses the same values. Logged in admins see a light tint behind these and the directors list, to show they update themselves. `[slms_company field="office" format="lines"]` puts the address on separate lines, and `field="address"` takes the same. `[slms_company field="number" format="link"]` links the number to Companies House. `field="address"` with `format="link"` (one line) or `format="lines-link"` (separate lines) links the address to a Google Maps search for the company's name and that address. Add `name="yes"` to `office` or `address` to put the company's name before it. If Companies House can't be reached, the last address stays. Before the first fetch, the current address is shown.
+The footer uses the same values. `[slms_company field="office" format="lines"]` puts the address on separate lines, and `field="address"` takes the same. `[slms_company field="number" format="link"]` links the number to Companies House. `field="address"` with `format="link"` (one line) or `format="lines-link"` (separate lines) links the address to a Google Maps search for the company's name and that address. Add `name="yes"` to `office` or `address` to put the company's name before it. If Companies House can't be reached, the last address stays. Before the first fetch, the current address is shown.
 
 ### Discourse Comments
 

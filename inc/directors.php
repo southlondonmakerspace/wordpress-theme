@@ -170,7 +170,13 @@ class SLMS_Company_Directors {
 			return new WP_Error( 'slms_directors_http', sprintf( 'Companies House returned HTTP %d.', $code ) );
 		}
 
-		return json_decode( wp_remote_retrieve_body( $response ), true );
+		$body = json_decode( wp_remote_retrieve_body( $response ), true );
+
+		if ( ! is_array( $body ) ) {
+			return new WP_Error( 'slms_directors_unreadable', 'Companies House returned an unreadable response.' );
+		}
+
+		return $body;
 	}
 
 	// The registered office, as Companies House's address fields, or a WP_Error
@@ -225,6 +231,11 @@ class SLMS_Company_Directors {
 
 			$start += count( $items );
 		} while ( $items && $start < $total && $start < 1000 );
+
+		// A company always has directors, so none means something's wrong
+		if ( ! $directors ) {
+			return new WP_Error( 'slms_directors_empty', 'Companies House returned no directors.' );
+		}
 
 		// By appointment, and those appointed the same day by surname
 		usort( $directors, function ( $a, $b ) {
@@ -370,9 +381,7 @@ class SLMS_Company_Directors {
 			$items .= '<li class="' . $class . '">' . $name . ' (' . esc_html( self::month( $d['appointed'] ) ) . ' &ndash; ' . $until . ')</li>';
 		}
 
-		$live = current_user_can( 'manage_options' ) ? ' title="Updates automatically" style="background-color: rgba(255, 196, 0, 0.3)"' : '';
-
-		return '<ul class="slms-directors"' . $live . '>' . $items . '</ul>';
+		return '<ul class="slms-directors">' . $items . '</ul>';
 	}
 
 	public static function shortcode( $atts ) {

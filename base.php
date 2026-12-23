@@ -106,7 +106,7 @@
 			<div class="footer">
 				<div>
 					<h2>Visit</h2>
-					<p><?php echo SLMS_Company_Details::mark( implode( '<br>', array_map( 'esc_html', SLMS_Company_Details::address_lines() ) ) ); ?></p>
+					<p><?php echo implode( '<br>', array_map( 'esc_html', SLMS_Company_Details::address_lines() ) ); ?></p>
 					<?php if ( $find_us ) : ?>
 						<p><?php echo slms_more_link( $find_us, 'Find us' ) ?></p>
 					<?php endif ?>
@@ -145,12 +145,12 @@
 		<?php $vat = SLMS_Company_Details::value( 'vat' ); ?>
 		<div class="legal-band">
 			<section class="wrap">
-				<p>South London Makerspace is a company limited by guarantee, registered in England and Wales, company number&nbsp;<?php echo SLMS_Company_Details::mark( SLMS_Company_Details::number_link() ); ?>.</p>
+				<p>South London Makerspace is a company limited by guarantee, registered in England and Wales, company number&nbsp;<?php echo SLMS_Company_Details::number_link(); ?>.</p>
 				<?php if ( '' !== SLMS_Company_Details::value( 'office' ) ) : ?>
-				<p>Registered office: <?php echo SLMS_Company_Details::mark( esc_html( SLMS_Company_Details::value( 'office' ) ) ); ?>.</p>
+				<p>Registered office: <?php echo esc_html( SLMS_Company_Details::value( 'office' ) ); ?>.</p>
 				<?php endif ?>
 				<?php if ( '' !== $vat ) : ?>
-				<p>VAT number&nbsp;<a href="https://www.gov.uk/check-uk-vat-number" rel="external"><?php echo SLMS_Company_Details::mark( esc_html( $vat ) ); ?></a>.</p>
+				<p>VAT number&nbsp;<a href="https://www.gov.uk/check-uk-vat-number" rel="external"><?php echo esc_html( $vat ); ?></a>.</p>
 				<?php endif ?>
 			</section>
 		</div>

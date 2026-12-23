@@ -85,16 +85,6 @@ class SLMS_Company_Details {
 		return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $query );
 	}
 
-	// Admins see a tint behind values that update themselves, so typed ones
-	// stand out. Takes and returns HTML.
-	public static function mark( $html ) {
-		if ( '' === $html || ! current_user_can( 'manage_options' ) ) {
-			return $html;
-		}
-
-		return '<span class="slms-live" title="Updates automatically" style="background-color: rgba(255, 196, 0, 0.3)">' . $html . '</span>';
-	}
-
 	// The company number, linked to its Companies House page
 	public static function number_link() {
 		$url = 'https://find-and-update.company-information.service.gov.uk/company/' . rawurlencode( SLMS_Company_Directors::company() );
@@ -130,7 +120,7 @@ class SLMS_Company_Details {
 			$lines = array_merge( $name, self::address_lines() );
 			$html  = 'link' === $atts['format'] ? esc_html( implode( ', ', $lines ) ) : implode( '<br>', array_map( 'esc_html', $lines ) );
 
-			return self::mark( '' === $html ? '' : '<a href="' . esc_url( self::map_url() ) . '" rel="external">' . $html . '</a>' );
+			return '' === $html ? '' : '<a href="' . esc_url( self::map_url() ) . '" rel="external">' . $html . '</a>';
 		}
 
 		if ( in_array( $atts['field'], array( 'office', 'address' ), true ) ) {
@@ -141,14 +131,14 @@ class SLMS_Company_Details {
 			}
 			$lines = array_merge( $name, $lines );
 
-			return self::mark( 'lines' === $atts['format'] ? implode( '<br>', array_map( 'esc_html', $lines ) ) : esc_html( implode( ', ', $lines ) ) );
+			return 'lines' === $atts['format'] ? implode( '<br>', array_map( 'esc_html', $lines ) ) : esc_html( implode( ', ', $lines ) );
 		}
 
 		if ( 'number' === $atts['field'] && 'link' === $atts['format'] ) {
-			return self::mark( self::number_link() );
+			return self::number_link();
 		}
 
-		return self::mark( esc_html( self::value( $atts['field'] ) ) );
+		return esc_html( self::value( $atts['field'] ) );
 	}
 }
 
