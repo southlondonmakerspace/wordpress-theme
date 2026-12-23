@@ -489,12 +489,18 @@ header .hero {
 	justify-content: space-between;
 }
 // Add the class white-bg to an image block to put white behind a transparent
-// image in dark mode
+// image in dark mode. A shadow, so the white grows outwards and the image
+// keeps its size. The outline hides a hairline between the two, and the 2px
+// radius rounds the outer corners to about --radius.
 @media (prefers-color-scheme: dark) {
 	.white-bg img,
 	img.white-bg {
 		background: #fff;
-		padding: .75em;
-		border-radius: var(--radius);
+		box-shadow: 0 0 0 .75em #fff;
+		outline: 1px solid #fff;
+		outline-offset: -1px;
+		margin-top: .75em;
+		margin-bottom: .75em;
+		border-radius: 2px;
 	}
 }
