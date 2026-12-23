@@ -61,6 +61,7 @@ class SLMS_Company_Directors {
 			'vat'       => SLMS_Company_Details::DEFAULT_VAT,
 			'ico'       => SLMS_Company_Details::DEFAULT_ICO,
 			'address'   => SLMS_Company_Details::DEFAULT_ADDRESS,
+			'map'       => SLMS_Company_Details::DEFAULT_MAP,
 		) );
 	}
 
@@ -422,6 +423,7 @@ class SLMS_Company_Directors {
 					'vat'       => sanitize_text_field( (string) ( $value['vat'] ?? '' ) ),
 					'ico'       => sanitize_text_field( (string) ( $value['ico'] ?? '' ) ),
 					'address'   => sanitize_textarea_field( (string) ( $value['address'] ?? '' ) ),
+					'map'       => esc_url_raw( (string) ( $value['map'] ?? '' ) ),
 				);
 			},
 		) );
@@ -470,6 +472,10 @@ class SLMS_Company_Directors {
 							<textarea id="slms-company-address" class="regular-text" rows="3" name="<?php echo $name; ?>[address]"><?php echo esc_textarea( $settings['address'] ); ?></textarea>
 							<p class="description">One line of the address per line.</p>
 						</td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="slms-company-map">Google Maps link</label></th>
+						<td><input id="slms-company-map" class="large-text" type="url" name="<?php echo $name; ?>[map]" value="<?php echo esc_attr( $settings['map'] ); ?>"></td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="slms-company-vat">VAT number</label></th>

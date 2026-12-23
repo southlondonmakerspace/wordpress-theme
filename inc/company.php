@@ -10,6 +10,7 @@ class SLMS_Company_Details {
 
 	const DEFAULT_VAT = 'GB440823316';
 	const DEFAULT_ICO = 'ZA693905';
+	const DEFAULT_MAP = 'https://maps.google.com/?cid=2124851598755708252';
 	const DEFAULT_ADDRESS = "Arch 1129–1130\n41 Norwood Road\nLondon SE24 9AJ";
 
 	// Shown until the first fetch, for the default company only
@@ -112,6 +113,15 @@ class SLMS_Company_Details {
 
 	public static function shortcode( $atts ) {
 		$atts = shortcode_atts( array( 'field' => '', 'format' => 'inline' ), $atts, 'slms_company' );
+
+		// The workshop's address linked to Google Maps, on one line or several
+		if ( 'address' === $atts['field'] && in_array( $atts['format'], array( 'link', 'lines-link' ), true ) ) {
+			$glue = 'link' === $atts['format'] ? ', ' : '<br>';
+			$html = implode( $glue, array_map( 'esc_html', self::address_lines() ) );
+			$map  = SLMS_Company_Directors::settings()['map'];
+
+			return self::mark( '' === $map ? $html : '<a href="' . esc_url( $map ) . '" rel="external">' . $html . '</a>' );
+		}
 
 		if ( 'lines' === $atts['format'] && in_array( $atts['field'], array( 'office', 'address' ), true ) ) {
 			$lines = 'office' === $atts['field'] ? self::office() : self::address_lines();
