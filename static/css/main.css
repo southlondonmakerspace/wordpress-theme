@@ -987,6 +987,8 @@ header .hero figcaption details[open] summary {
   .white-bg img,
   img.white-bg {
     background: #fff;
+    padding: .75em;
+    border-radius: var(--radius);
   }
 }
 @media screen and (width >= 48em) {
