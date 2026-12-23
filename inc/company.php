@@ -11,7 +11,7 @@ class SLMS_Company_Details {
 	const NAME        = 'South London Makerspace';
 	const DEFAULT_VAT = 'GB440823316';
 	const DEFAULT_ICO = 'ZA693905';
-	const DEFAULT_ADDRESS = "Arch 1129–1130\n41 Norwood Road\nLondon SE24 9AJ";
+	const DEFAULT_ADDRESS = "Arch 1129–1130\n41 Norwood Road\nLondon\nSE24 9AJ";
 
 	// Shown until the first fetch, for the default company only
 	const DEFAULT_OFFICE = array( 'Kemp House', '152–160 City Road', 'London', 'EC1V 2NX' );
