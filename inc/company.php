@@ -10,6 +10,7 @@ class SLMS_Company_Details {
 
 	const DEFAULT_VAT = 'GB440823316';
 	const DEFAULT_ICO = 'ZA693905';
+	const DEFAULT_ADDRESS = "Arch 1129–1130\n41 Norwood Road\nLondon SE24 9AJ";
 
 	// Shown until the first fetch, for the default company only
 	const DEFAULT_OFFICE = array( 'Kemp House', '152–160 City Road', 'London EC1V 2NX' );
@@ -70,13 +71,27 @@ class SLMS_Company_Details {
 		return SLMS_Company_Directors::DEFAULT_COMPANY === $company ? self::DEFAULT_OFFICE : array();
 	}
 
-	// A detail as plain text: number, office, vat or ico
+	// The workshop's address, as set, a line at a time
+	public static function address_lines() {
+		return array_values( array_filter( array_map( 'trim', preg_split( '/\R/', SLMS_Company_Directors::settings()['address'] ) ), 'strlen' ) );
+	}
+
+	// The company number, linked to its Companies House page
+	public static function number_link() {
+		$url = 'https://find-and-update.company-information.service.gov.uk/company/' . rawurlencode( SLMS_Company_Directors::company() );
+
+		return '<a href="' . esc_url( $url ) . '" rel="external">' . esc_html( SLMS_Company_Directors::company() ) . '</a>';
+	}
+
+	// A detail as plain text: number, office, address, vat or ico
 	public static function value( $field ) {
 		switch ( $field ) {
 			case 'number':
 				return SLMS_Company_Directors::company();
 			case 'office':
 				return implode( ', ', self::office() );
+			case 'address':
+				return implode( ', ', self::address_lines() );
 			case 'vat':
 			case 'ico':
 				return SLMS_Company_Directors::settings()[ $field ];
@@ -88,8 +103,14 @@ class SLMS_Company_Details {
 	public static function shortcode( $atts ) {
 		$atts = shortcode_atts( array( 'field' => '', 'format' => 'inline' ), $atts, 'slms_company' );
 
-		if ( 'office' === $atts['field'] && 'lines' === $atts['format'] ) {
-			return implode( '<br>', array_map( 'esc_html', self::office() ) );
+		if ( 'lines' === $atts['format'] && in_array( $atts['field'], array( 'office', 'address' ), true ) ) {
+			$lines = 'office' === $atts['field'] ? self::office() : self::address_lines();
+
+			return implode( '<br>', array_map( 'esc_html', $lines ) );
+		}
+
+		if ( 'number' === $atts['field'] && 'link' === $atts['format'] ) {
+			return self::number_link();
 		}
 
 		return esc_html( self::value( $atts['field'] ) );

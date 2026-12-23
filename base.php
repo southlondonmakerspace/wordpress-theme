@@ -106,7 +106,7 @@
 			<div class="footer">
 				<div>
 					<h2>Visit</h2>
-					<p>Arch 1129&ndash;1130<br>41 Norwood Road<br>London SE24 9AJ</p>
+					<p><?php echo implode( '<br>', array_map( 'esc_html', SLMS_Company_Details::address_lines() ) ); ?></p>
 					<?php if ( $find_us ) : ?>
 						<p><?php echo slms_more_link( $find_us, 'Find us' ) ?></p>
 					<?php endif ?>
@@ -145,7 +145,7 @@
 		<?php $vat = SLMS_Company_Details::value( 'vat' ); ?>
 		<div class="legal-band">
 			<section class="wrap">
-				<p>South London Makerspace is a company limited by guarantee, registered in England and Wales, company number&nbsp;<a href="<?php echo esc_url( 'https://find-and-update.company-information.service.gov.uk/company/' . SLMS_Company_Directors::company() ); ?>" rel="external"><?php echo esc_html( SLMS_Company_Details::value( 'number' ) ); ?></a>.</p>
+				<p>South London Makerspace is a company limited by guarantee, registered in England and Wales, company number&nbsp;<?php echo SLMS_Company_Details::number_link(); ?>.</p>
 				<?php if ( '' !== SLMS_Company_Details::value( 'office' ) ) : ?>
 				<p>Registered office: <?php echo esc_html( SLMS_Company_Details::value( 'office' ) ); ?>.</p>
 				<?php endif ?>

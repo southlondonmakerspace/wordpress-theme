@@ -1,7 +1,7 @@
 South London Makerspace
 =======================
 
-The WordPress theme for [South London Makerspace](https://southlondonmakerspace.org). Version 3.3.1, for WordPress 6.3 or later and PHP 7.4 or later.
+The WordPress theme for [South London Makerspace](https://southlondonmakerspace.org). Version 3.4.0, for WordPress 6.3 or later and PHP 7.4 or later.
 
 Development
 ---
@@ -136,10 +136,11 @@ The Directors widget, the SLMS Directors block and the `[slms_directors]` shortc
 |---|---|---|
 | `number` | 08706591 | Settings → Company details |
 | `office` | Kemp House, 152–160 City Road, London EC1V 2NX | Companies House, daily |
+| `address` | Arch 1129–1130, 41 Norwood Road, London SE24 9AJ | Settings → Company details |
 | `vat` | GB440823316 | Settings → Company details |
 | `ico` | ZA693905 | Settings → Company details |
 
-The footer uses the same values. `[slms_company field="office" format="lines"]` puts the address on separate lines. If Companies House can't be reached, the last address stays. Before the first fetch, the current address is shown.
+The footer uses the same values. `[slms_company field="office" format="lines"]` puts the address on separate lines, and `field="address"` takes the same. `[slms_company field="number" format="link"]` links the number to Companies House. If Companies House can't be reached, the last address stays. Before the first fetch, the current address is shown.
 
 ### Discourse Comments
 

@@ -60,6 +60,7 @@ class SLMS_Company_Directors {
 			'overrides' => '',
 			'vat'       => SLMS_Company_Details::DEFAULT_VAT,
 			'ico'       => SLMS_Company_Details::DEFAULT_ICO,
+			'address'   => SLMS_Company_Details::DEFAULT_ADDRESS,
 		) );
 	}
 
@@ -418,6 +419,7 @@ class SLMS_Company_Directors {
 					'overrides' => sanitize_textarea_field( (string) ( $value['overrides'] ?? '' ) ),
 					'vat'       => sanitize_text_field( (string) ( $value['vat'] ?? '' ) ),
 					'ico'       => sanitize_text_field( (string) ( $value['ico'] ?? '' ) ),
+					'address'   => sanitize_textarea_field( (string) ( $value['address'] ?? '' ) ),
 				);
 			},
 		) );
@@ -459,6 +461,13 @@ class SLMS_Company_Directors {
 					<tr>
 						<th scope="row"><label for="slms-directors-company">Company number</label></th>
 						<td><input id="slms-directors-company" class="regular-text" name="<?php echo $name; ?>[company]" value="<?php echo esc_attr( $settings['company'] ); ?>"></td>
+					</tr>
+					<tr>
+						<th scope="row"><label for="slms-company-address">Workshop address</label></th>
+						<td>
+							<textarea id="slms-company-address" class="regular-text" rows="3" name="<?php echo $name; ?>[address]"><?php echo esc_textarea( $settings['address'] ); ?></textarea>
+							<p class="description">One line of the address per line.</p>
+						</td>
 					</tr>
 					<tr>
 						<th scope="row"><label for="slms-company-vat">VAT number</label></th>
