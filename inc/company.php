@@ -80,15 +80,9 @@ class SLMS_Company_Details {
 
 	// A Google Maps search for the company's name and the workshop's address
 	public static function map_url() {
-		$query = self::NAME . ', ' . str_replace( '–', '-', self::inline( self::address_lines() ) );
+		$query = self::NAME . ', ' . str_replace( '–', '-', implode( ', ', self::address_lines() ) );
 
 		return 'https://www.google.com/maps/search/?api=1&query=' . rawurlencode( $query );
-	}
-
-	// An address on one line, with commas, except before the postcode:
-	// "41 Norwood Road, London SE24 9AJ"
-	public static function inline( $lines ) {
-		return preg_replace( '/, (?=[A-Z]{1,2}\d[A-Z\d]? ?\d[A-Z]{2}$)/', ' ', implode( ', ', $lines ) );
 	}
 
 	// Admins see a tint behind values that update themselves, so typed ones
@@ -114,9 +108,9 @@ class SLMS_Company_Details {
 			case 'number':
 				return SLMS_Company_Directors::company();
 			case 'office':
-				return self::inline( self::office() );
+				return implode( ', ', self::office() );
 			case 'address':
-				return self::inline( self::address_lines() );
+				return implode( ', ', self::address_lines() );
 			case 'vat':
 			case 'ico':
 				return SLMS_Company_Directors::settings()[ $field ];
@@ -134,7 +128,7 @@ class SLMS_Company_Details {
 		// The workshop's address linked to Google Maps, on one line or several
 		if ( 'address' === $atts['field'] && in_array( $atts['format'], array( 'link', 'lines-link' ), true ) ) {
 			$lines = array_merge( $name, self::address_lines() );
-			$html  = 'link' === $atts['format'] ? esc_html( self::inline( $lines ) ) : implode( '<br>', array_map( 'esc_html', $lines ) );
+			$html  = 'link' === $atts['format'] ? esc_html( implode( ', ', $lines ) ) : implode( '<br>', array_map( 'esc_html', $lines ) );
 
 			return self::mark( '' === $html ? '' : '<a href="' . esc_url( self::map_url() ) . '" rel="external">' . $html . '</a>' );
 		}
@@ -147,7 +141,7 @@ class SLMS_Company_Details {
 			}
 			$lines = array_merge( $name, $lines );
 
-			return self::mark( 'lines' === $atts['format'] ? implode( '<br>', array_map( 'esc_html', $lines ) ) : esc_html( self::inline( $lines ) ) );
+			return self::mark( 'lines' === $atts['format'] ? implode( '<br>', array_map( 'esc_html', $lines ) ) : esc_html( implode( ', ', $lines ) ) );
 		}
 
 		if ( 'number' === $atts['field'] && 'link' === $atts['format'] ) {
