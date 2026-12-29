@@ -1339,6 +1339,14 @@ footer h2 {
 .woocommerce table.shop_table td {
   border-top-color: var(--rule);
 }
+/* The order confirmation's extra answers: WooCommerce draws these in black */
+.woocommerce .wc-block-order-confirmation-additional-fields-wrapper .wc-block-components-additional-fields-list,
+.woocommerce .wc-block-order-confirmation-additional-fields-wrapper .wc-block-components-additional-fields-list :is(dt, dd) {
+  border-color: var(--rule);
+}
+.woocommerce .wc-block-order-confirmation-additional-fields-wrapper .wc-block-components-additional-fields-list {
+  border-radius: var(--radius);
+}
 .woocommerce #payment,
 .woocommerce #add_payment_method #payment {
   background: none;
