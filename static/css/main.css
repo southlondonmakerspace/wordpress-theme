@@ -1488,6 +1488,16 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
   border: 0;
   box-shadow: none;
 }
+/* Enhancer's applied coupon tag is pale grey whatever the colour scheme. */
+.woocommerce-account .enr-applied-coupon-tag {
+  background: var(--band-bg);
+  border-color: var(--field-border);
+  border-radius: var(--radius);
+  color: var(--text);
+}
+.woocommerce-account .enr-applied-coupon-tag .enr-remove-coupon {
+  color: var(--link);
+}
 .woocommerce table.shop_table tfoot td {
   font-weight: 300;
 }
