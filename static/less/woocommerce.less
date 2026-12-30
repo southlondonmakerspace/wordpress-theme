@@ -177,6 +177,12 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 		font-size: .75rem !important;
 	}
 
+	// Its circle is the text colour, so the number is the page's. WooCommerce
+	// makes it white, which can't be read in dark mode
+	.wc-block-components-order-summary-item__quantity span {
+		color: var(--bg);
+	}
+
 	// Fields keep WooCommerce's own sizes, which its fixed-height boxes and
 	// labels inside them are made for: the text and its label 16px (the label
 	// shrinks as it moves up when there's text), the drop-down's label 13px

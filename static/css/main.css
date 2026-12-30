@@ -1448,6 +1448,9 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 .wp-block-woocommerce-checkout .wc-block-components-order-summary-item__quantity * {
   font-size: .75rem !important;
 }
+.wp-block-woocommerce-checkout .wc-block-components-order-summary-item__quantity span {
+  color: var(--bg);
+}
 .wp-block-woocommerce-checkout .wc-block-components-text-input input,
 .wp-block-woocommerce-checkout .wc-block-components-text-input label,
 .wp-block-woocommerce-checkout .wc-blocks-components-select__select {
