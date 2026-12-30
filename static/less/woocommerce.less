@@ -72,6 +72,16 @@
 	}
 }
 
+// The order confirmation's extra answers: WooCommerce draws these in black
+.woocommerce .wc-block-order-confirmation-additional-fields-wrapper .wc-block-components-additional-fields-list {
+	border-radius: var(--radius);
+
+	&,
+	:is(dt, dd) {
+		border-color: var(--rule);
+	}
+}
+
 // Notices, such as "added to your basket" and the coupon prompt
 .woocommerce-message,
 .woocommerce-info {
@@ -227,6 +237,18 @@ table.wc-block-cart-items .wc-block-cart-items__row .wc-block-components-product
 	padding: 0;
 	border: 0;
 	box-shadow: none;
+}
+
+// Enhancer's applied coupon tag is pale grey whatever the colour scheme
+.woocommerce-account .enr-applied-coupon-tag {
+	background: var(--band-bg);
+	border-color: var(--field-border);
+	border-radius: var(--radius);
+	color: var(--text);
+
+	.enr-remove-coupon {
+		color: var(--link);
+	}
 }
 
 // Order and basket totals: the amounts plain, the labels bold
