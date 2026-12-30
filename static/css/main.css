@@ -950,6 +950,9 @@ header .hero figcaption details[open] summary {
 .post li {
   max-width: 44.5em;
 }
+.post .wp-block-list:not(.is-style-steps) > li + li {
+  margin-top: .7em;
+}
 @media screen and (width < 48em) {
   .post figure,
   .post img,

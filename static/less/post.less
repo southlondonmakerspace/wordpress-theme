@@ -437,6 +437,11 @@ header .hero {
 	li {
 		max-width: @measure;
 	}
+
+	// Half a line between bullet points. The Steps style spaces its own
+	.wp-block-list:not(.is-style-steps) > li + li {
+		margin-top: .7em;
+	}
 }
 
 // On phones a post's images and embeds, such as videos and maps, fill the
