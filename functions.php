@@ -25,9 +25,6 @@
 			const MAPLIBRE_VERSION = '5.24.1';
 			const PMTILES_VERSION = '4.5.0';
 			const FONTAWESOME_VERSION = '7.3.1';
-			// The Makerspace app bar (superbar) and Maker ID, which it reads the app list from
-			const SUPERBAR_URL = 'https://bar.southlondonmakerspace.org/v1/switcher.js';
-			const MAKER_ID_URL = 'https://id.southlondonmakerspace.org';
 
 			public function __construct() {
 				add_theme_support( 'post-thumbnails' );
@@ -45,7 +42,6 @@
 				add_action( 'init', array( $this, 'register_block_styles' ) );
 				add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_styles' ) );
 				add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_scripts' ) );
-				add_filter( 'script_loader_tag', array( $this, 'superbar_tag' ), 10, 2 );
 				add_action( 'widgets_init', array( $this, 'register_widgets' ) );
 				add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_widget_scripts' ) );
 				add_action( 'customize_controls_enqueue_scripts', array( $this, 'enqueue_widget_scripts' ) );
@@ -169,22 +165,9 @@
 				wp_enqueue_style( 'slms_main', SLMS_STATIC_URI . '/css/main.css', array(), $this->asset_version( 'static/css/main.css' ) );
 			}
 
-			// The app bar's script is told where Maker ID is, and that this page's own
-			// header photo needs moving down, and that this is the website
-			public function superbar_tag( $tag, $handle ) {
-				if ( 'slms_superbar' !== $handle ) {
-					return $tag;
-				}
-
-				return str_replace( ' src=', ' data-authentik="' . esc_attr( self::MAKER_ID_URL ) . '" data-shift=".hero" data-current="website" src=', $tag );
-			}
-
 			public function enqueue_scripts() {
 				// Deferred, so they don't hold up the page, and run in this order
 				$defer = array( 'strategy' => 'defer' );
-
-				// The Makerspace app bar, on every page (see the superbar repo's README)
-				wp_enqueue_script( 'slms_superbar', self::SUPERBAR_URL, array(), null, $defer );
 
 				// The menu button's menu, on every page with the menu
 				if ( has_nav_menu( 'slms_home_links' ) ) {
