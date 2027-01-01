@@ -167,6 +167,19 @@
 				}
 
 				wp_enqueue_style( 'slms_main', SLMS_STATIC_URI . '/css/main.css', array(), $this->asset_version( 'static/css/main.css' ) );
+
+				// For whoever sees WordPress's admin bar: the app bar (see enqueue_scripts)
+				// goes first, with the admin bar just under it, and the page and its hero
+				// move down by the admin bar's height. Only once the app bar is on the page
+				// (its #makerspace-app-bar), and not on a phone, where it is along the bottom.
+				if ( is_admin_bar_showing() ) {
+					wp_add_inline_style( 'slms_main', '@media (min-width: 576px) {'
+						. 'html.wp-toolbar:has(#makerspace-app-bar) { margin-top: 0 !important; }'
+						. 'html:has(#makerspace-app-bar) #wpadminbar { position: absolute; top: 40px; z-index: 1030; }'
+						. '#makerspace-app-bar { margin-bottom: var(--wp-admin--admin-bar--height, 32px); }'
+						. 'html:has(#makerspace-app-bar) .hero { margin-top: calc(40px + var(--wp-admin--admin-bar--height, 32px)) !important; }'
+						. '}' );
+				}
 			}
 
 			// The app bar's script is told where Maker ID is, and that this page's own
