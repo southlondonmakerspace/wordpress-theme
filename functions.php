@@ -168,16 +168,25 @@
 
 				wp_enqueue_style( 'slms_main', SLMS_STATIC_URI . '/css/main.css', array(), $this->asset_version( 'static/css/main.css' ) );
 
+				// The app bar (see enqueue_scripts) takes 40px at the top of the page, so the
+				// logo (fixed at the left from 69em up) and the site menu (placed from the top
+				// of the page) move down by that much, as the hero does (its data-shift). The
+				// theme's own rules below already add the admin bar's height for those who see
+				// it. Not on a phone, where the app bar is along the bottom.
+				wp_add_inline_style( 'slms_main', '@media (min-width: 576px) { html:has(#makerspace-app-bar) .site-nav { margin-top: 40px; } }'
+					. '@media (width > 69em) { html:has(#makerspace-app-bar) .logo { margin-top: 40px; } }' );
+
 				// For whoever sees WordPress's admin bar: the app bar (see enqueue_scripts)
-				// goes first, with the admin bar just under it, and the page and its hero
-				// move down by the admin bar's height. Only once the app bar is on the page
-				// (its #makerspace-app-bar), and not on a phone, where it is along the bottom.
+				// goes first, with the admin bar just under it, and the page moves down by
+				// the admin bar's height (the hero already sits below the admin bar, and the
+				// app bar moves it down its own height). Only once the app bar is on the
+				// page (its #makerspace-app-bar), and not on a phone, where it is along the
+				// bottom. WordPress puts the page's gap for its admin bar on html.
 				if ( is_admin_bar_showing() ) {
 					wp_add_inline_style( 'slms_main', '@media (min-width: 576px) {'
-						. 'html.wp-toolbar:has(#makerspace-app-bar) { margin-top: 0 !important; }'
+						. 'html:has(#makerspace-app-bar) { margin-top: 0 !important; }'
 						. 'html:has(#makerspace-app-bar) #wpadminbar { position: absolute; top: 40px; z-index: 1030; }'
 						. '#makerspace-app-bar { margin-bottom: var(--wp-admin--admin-bar--height, 32px); }'
-						. 'html:has(#makerspace-app-bar) .hero { margin-top: calc(40px + var(--wp-admin--admin-bar--height, 32px)) !important; }'
 						. '}' );
 				}
 			}
