@@ -1,6 +1,6 @@
 {
   "name": "slms-theme",
-  "version": "3.8.12",
+  "version": "3.9.1",
   "description": "WordPress theme for South London Makerspace",
   "main": "functions.php",
   "scripts": {
